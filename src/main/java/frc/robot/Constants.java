@@ -71,8 +71,8 @@ public class Constants {
 
       //Track width and wheel base are measured in inches not meters
       //Change these to fit your Drive base 
-      public static final double trackWidth = 24.625;// When looking at the front of the robot, the distance between the center of the wheels
-      public static final double wheelBase = 25.5;// When looking at the side of the robot, the distance between the center of the wheels
+      public static final double trackWidth = 20.5;// When looking at the front of the robot, the distance between the center of the wheels
+      public static final double wheelBase = 22.5;// When looking at the side of the robot, the distance between the center of the wheels
 
       public static final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(
           new Translation2d[]{
