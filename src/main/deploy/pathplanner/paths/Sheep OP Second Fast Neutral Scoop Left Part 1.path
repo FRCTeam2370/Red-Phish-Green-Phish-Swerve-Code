@@ -1,0 +1,156 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.55,
+        "y": 7.6
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.569543509272467,
+        "y": 7.638416547788873
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.7340228245363765,
+        "y": 7.6
+      },
+      "prevControl": {
+        "x": 5.487807607059911,
+        "y": 7.665505499756492
+      },
+      "nextControl": {
+        "x": 6.720033251881122,
+        "y": 7.337672161492196
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.031611982881596,
+        "y": 4.507261055634808
+      },
+      "prevControl": {
+        "x": 5.630052430267841,
+        "y": 5.389252759197988
+      },
+      "nextControl": {
+        "x": 6.655486216239057,
+        "y": 3.136973898209405
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 7.558373751783167,
+        "y": 5.309457917261056
+      },
+      "prevControl": {
+        "x": 8.41255224285056,
+        "y": 4.859072894698247
+      },
+      "nextControl": {
+        "x": 6.846747503566333,
+        "y": 5.684679029957205
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.928102710413694,
+        "y": 5.568231098430813
+      },
+      "prevControl": {
+        "x": 6.3938944365192585,
+        "y": 5.568231098430813
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 1.2366737739872058,
+      "rotationDegrees": -87.37798691240289
+    },
+    {
+      "waypointRelativePos": 1.7484008528784751,
+      "rotationDegrees": -104.88267361164408
+    },
+    {
+      "waypointRelativePos": 2.3027718550106737,
+      "rotationDegrees": 0.0
+    },
+    {
+      "waypointRelativePos": 3.0703624733475596,
+      "rotationDegrees": 117.21751062663765
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Speed To Mid",
+      "minWaypointRelativePos": 0.0,
+      "maxWaypointRelativePos": 1.3639432815665165,
+      "constraints": {
+        "maxVelocity": 6.0,
+        "maxAcceleration": 8.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Deploy Intake",
+      "waypointRelativePos": 0.14854827819042254,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Deploy Intake"
+        }
+      }
+    },
+    {
+      "name": "2 Aim and Shoot",
+      "waypointRelativePos": 3.35,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "2 Aim and Shoot"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 3.0,
+    "maxAcceleration": 3.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 90.0
+  },
+  "reversed": false,
+  "folder": "Left Paths",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -90.0
+  },
+  "useDefaultConstraints": false
+}

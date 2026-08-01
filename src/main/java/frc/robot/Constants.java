@@ -1,0 +1,224 @@
+// Copyright (c) FIRST and other WPILib contributors.
+// Open Source Software; you can modify and/or share it under the terms of
+// the WPILib BSD license file in the root directory of this project.
+
+package frc.robot;
+
+import com.ctre.phoenix6.signals.InvertedValue;
+import com.ctre.phoenix6.signals.SensorDirectionValue;
+import com.pathplanner.lib.path.PathConstraints;
+
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
+import edu.wpi.first.math.geometry.Translation2d;
+import edu.wpi.first.math.geometry.Translation3d;
+import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
+import frc.robot.Utils.SwerveModuleConstants;
+
+/** Add your docs here. */
+public class Constants {
+
+  public static class OperatorConstants {
+    public static final int driverController = 0;
+    public static final int operatorController = 1;
+  }
+
+  public static class SwerveConstants {
+      public static final double deadband = 0.05;
+
+      // Drive and turn gear ratios for the mk 5 module
+      public static final double RTurnRatio = 26.09;
+
+      public static final double R1Drive = 7.03;
+      public static final double R2Drive = 6.03;
+      public static final double R3Drive = 5.27;
+
+      // Drive and turn for mk4i module
+      public static final double mk4iDriveL2 = 6.75;
+      public static final double mk4iRotate = 150/7;
+
+      public static final double SwerveTurnRatio = RTurnRatio;
+      public static final double SwerveDriveRatio = R2Drive;
+
+      public static final PathConstraints telePathConstraints = new PathConstraints(1, 1, 2 * Math.PI, 4 * Math.PI);
+      public static final double DrivekP = 0.02;
+      public static final double DrivekI = 0.0;//0.1
+      public static final double DrivekD = 0.00;
+      public static final double DriveKS = 0.1;//for finding the kv and ks based off of each other -> 10 vel at 1.45 volt -> 1.45 - 0.3 = 1.15 / 10 = 0.115
+      public static final double DriveKV = 0.0;//0.125
+
+      public static final double CurrentLimit = 60;//Amps
+
+      public static final double TurnkP = 4;
+      public static final double TurnkI = 0;
+      public static final double TurnkD = 0;
+
+      public static final double driveRamp = 0.2;//TODO: try 0
+
+      public static final double maxSpeed = 5.12064;//meters per second
+      public static final double maxAngularVelocity = 3.1154127;//radians per second
+      public static final double maxApproachPercent = 0.2;// percent that the robot's max velocity should be limited to when moving towards the hub (this allows the math to work correctly at all times since we can't move very fast towards the goal or else it shoots too low)
+
+      public static final double HeadingOffset = 0;//degrees from forward
+      public static final double gyroOffset = 90;
+
+      public static final double wheelRadius = 2;//TODO: they might need to change this
+      public static final double wheelCircumference = (2 * Math.PI) * wheelRadius;
+      public static final double wheelCircumferenceMeters = wheelCircumference * 0.0254;
+
+      public static final int pigeonID = 1;
+
+      //Track width and wheel base are measured in inches not meters 
+      public static final double trackWidth = 23.35;//They will need to change these
+      public static final double wheelBase = 20.25;
+
+      public static final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(
+          new Translation2d[]{
+              new Translation2d(wheelBase / 2.0, trackWidth / 2.0),
+              new Translation2d(wheelBase / 2.0, -trackWidth / 2.0),
+              new Translation2d(-wheelBase / 2.0, trackWidth / 2.0),
+              new Translation2d(-wheelBase / 2.0, -trackWidth / 2.0)
+          }
+      );
+  }
+
+  //MODULE 1
+  public static class FRConstants {
+      public static final int driveMotorID = 13;
+      public static final int turnMotorID = 14;
+      public static final int CANCoderID = 15;
+
+      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(355.95703125);
+      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
+
+      public static final SwerveModuleConstants FRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+  }
+
+  //MODULE 0
+  public static class FLConstants {
+      public static final int driveMotorID = 10;
+      public static final int turnMotorID = 11;
+      public static final int CANCoderID = 12;
+
+      public static final InvertedValue driveInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(176.1328125);
+      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
+
+      public static final SwerveModuleConstants FLConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+  }
+
+  //MODULE 3
+  public static class BRConstants {
+      public static final int driveMotorID = 16;
+      public static final int turnMotorID = 17;
+      public static final int CANCoderID = 18;
+
+      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(174.990234375);
+      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
+
+      public static final SwerveModuleConstants BRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+  }
+
+  //MODULE 2
+  public static class BLConstants {
+      public static final int driveMotorID = 19;
+      public static final int turnMotorID = 20;
+      public static final int CANCoderID = 21;
+
+      public static final InvertedValue driveInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(353.232421875);
+      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
+
+      public static final SwerveModuleConstants BLConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+  }
+
+  public static class LEDConstants {
+      public static final int LEDID = 0;
+      public static final int LEDLength = 70;//79
+      public static final int endgameLength = 46;
+
+      public static final int LEDBrightness = 50;
+
+      public static final int idleSpeed = 50;
+      public static final int targetingSpeed = 1;
+      public static final double activePeriodSoon = 0.1;
+      public static final double activePeriod = 0.3;
+  }
+
+  public static class pigeonConstants{
+    public static final int pigeonID = 1;
+  }
+
+  public static class VisionConstants{
+      public static final double stdCoefficient = 1;
+
+      public static final Pose2d objectDetectionRobotToCamera = new Pose2d(0.3429, 0.50165, Rotation2d.fromDegrees(0));//12.5, 10, 180 degrees
+
+      public static final Rotation2d intakeSideRelativeToFront = Rotation2d.fromDegrees(0);
+  }
+
+  public static class FieldConstants {
+    public static class Red{
+      public static final Translation3d HubFieldPoseRed = new Translation3d(11.925, 4.025, 1.8288);
+      public static final double neutralZoneEnterX = 12;//Meters
+
+      public static final Translation3d PassPose1 = new Translation3d(14, 1.75, 0);//Left
+      public static final Translation3d PassPose2 = new Translation3d(14, 6.25, 0);//Right
+
+      public static final Pose2d ClimbLeft = new Pose2d(15.29, 3.456, Rotation2d.fromDegrees(-90));
+      public static final Pose2d ClimbRight = new Pose2d(15.419, 5.36, Rotation2d.fromDegrees(90));
+
+      public static final Pose2d StartHubSweepLeft = new Pose2d(10.7, 0.7, Rotation2d.fromDegrees(50));
+      public static final Pose2d StartHubSweepRight = new Pose2d(10.7, 6, Rotation2d.fromDegrees(-50));
+
+      public static final Translation3d EvilPassRight = new Translation3d(3.547, 5.5, 0);//Blue Alliance Trench
+      public static final Translation3d EvilPassLeft = new Translation3d(3.547, 2.5, 0);//Blue Alliance Trench
+    }
+
+    public static class Blue{
+      public static final Translation3d HubFieldPoseBlue = new Translation3d(4.625,4.025, 1.8288);  
+      public static final Translation3d PassPose1 = new Translation3d(2, 1.75, 0);
+      public static final Translation3d PassPose2 = new Translation3d(2, 6.25, 0);
+
+      public static final double neutralZoneEnterX = 4.2;
+
+      public static final Pose2d ClimbLeft = new Pose2d();
+      public static final Pose2d ClimbRight = new Pose2d();
+
+      public static final Pose2d StartHubSweepLeft = new Pose2d(5.85, 6, Rotation2d.fromDegrees(130));
+      public static final Pose2d StartHubSweepRight = new Pose2d(5.85, 0.7, Rotation2d.fromDegrees(-130));
+
+      public static final Translation3d EvilPassRight = new Translation3d(13, 5.5, 0);//Red Alliance Trench
+      public static final Translation3d EvilPassLeft = new Translation3d(13, 2.5, 0);//Red Alliance Trench
+    }
+
+      public static final double bottomTrenchStartY = 0;
+      public static final double bottomTrenchMiddleY = 0.625;// middle y coordinate of the bottom trench
+      public static final double bottomTrenchEndY = 1.25;
+
+      public static final double topTrenchStartY = 6.75;
+      public static final double topTrenchMiddleY = 7.375;// middle y coordinate of the top trench
+      public static final double topTrenchEndY = 8;
+
+      public static final double RedTrenchStartX = 10.5;// start x coordinate of the red trench
+      public static final double RedTrenchEndX = 13.5;// end x coordinate of the red trench
+
+      public static final double BlueTrenchStartX = 3.270;
+      public static final double BlueTrenchEndX = 5.967;
+
+      public static final double fieldMaxX = 8.069326;
+      public static final double fieldMaxY = 16.540988;
+      
+  }
+}
