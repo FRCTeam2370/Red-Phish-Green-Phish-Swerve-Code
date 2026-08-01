@@ -38,8 +38,8 @@ public class Constants {
       public static final double mk4iDriveL2 = 6.75;
       public static final double mk4iRotate = 150/7;
 
-      public static final double SwerveTurnRatio = RTurnRatio;
-      public static final double SwerveDriveRatio = R2Drive;
+      public static final double SwerveTurnRatio = mk4iRotate;
+      public static final double SwerveDriveRatio = mk4iDriveL2;
 
       public static final PathConstraints telePathConstraints = new PathConstraints(1, 1, 2 * Math.PI, 4 * Math.PI);
       public static final double DrivekP = 0.02;
@@ -61,17 +61,18 @@ public class Constants {
       public static final double maxApproachPercent = 0.2;// percent that the robot's max velocity should be limited to when moving towards the hub (this allows the math to work correctly at all times since we can't move very fast towards the goal or else it shoots too low)
 
       public static final double HeadingOffset = 0;//degrees from forward
-      public static final double gyroOffset = 90;
+      public static final double gyroOffset = 180;// degrees
 
-      public static final double wheelRadius = 2;//TODO: they might need to change this
+      public static final double wheelRadius = 2;// inches
       public static final double wheelCircumference = (2 * Math.PI) * wheelRadius;
       public static final double wheelCircumferenceMeters = wheelCircumference * 0.0254;
 
       public static final int pigeonID = 1;
 
-      //Track width and wheel base are measured in inches not meters 
-      public static final double trackWidth = 23.35;//They will need to change these
-      public static final double wheelBase = 20.25;
+      //Track width and wheel base are measured in inches not meters
+      //Change these to fit your Drive base 
+      public static final double trackWidth = 24.625;// When looking at the front of the robot, the distance between the center of the wheels
+      public static final double wheelBase = 25.5;// When looking at the side of the robot, the distance between the center of the wheels
 
       public static final SwerveDriveKinematics kinematics = new SwerveDriveKinematics(
           new Translation2d[]{
@@ -83,21 +84,6 @@ public class Constants {
       );
   }
 
-  //MODULE 1
-  public static class FRConstants {
-      public static final int driveMotorID = 13;
-      public static final int turnMotorID = 14;
-      public static final int CANCoderID = 15;
-
-      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;
-      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
-
-      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(355.95703125);
-      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
-
-      public static final SwerveModuleConstants FRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
-  }
-
   //MODULE 0
   public static class FLConstants {
       public static final int driveMotorID = 10;
@@ -105,42 +91,57 @@ public class Constants {
       public static final int CANCoderID = 12;
 
       public static final InvertedValue driveInverted = InvertedValue.CounterClockwise_Positive;
-      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.Clockwise_Positive;
 
-      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(176.1328125);
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(175.78125);
       public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
 
       public static final SwerveModuleConstants FLConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
   }
 
-  //MODULE 3
-  public static class BRConstants {
-      public static final int driveMotorID = 16;
-      public static final int turnMotorID = 17;
-      public static final int CANCoderID = 18;
+  //MODULE 1
+  public static class FRConstants {
+      public static final int driveMotorID = 13;
+      public static final int turnMotorID = 14;
+      public static final int CANCoderID = 15;
 
-      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;
-      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;//Change these based on the direction the wheels go 
+      public static final InvertedValue turnInverted = InvertedValue.Clockwise_Positive;
 
-      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(174.990234375);
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(291.181640625);
       public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
 
-      public static final SwerveModuleConstants BRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+      public static final SwerveModuleConstants FRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
   }
 
   //MODULE 2
   public static class BLConstants {
+      public static final int driveMotorID = 16;
+      public static final int turnMotorID = 17;
+      public static final int CANCoderID = 18;
+
+      public static final InvertedValue driveInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.Clockwise_Positive;
+
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(321.15234375);
+      public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
+
+      public static final SwerveModuleConstants BLConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+  }
+
+  //MODULE 3
+  public static class BRConstants {
       public static final int driveMotorID = 19;
       public static final int turnMotorID = 20;
       public static final int CANCoderID = 21;
 
-      public static final InvertedValue driveInverted = InvertedValue.CounterClockwise_Positive;
-      public static final InvertedValue turnInverted = InvertedValue.CounterClockwise_Positive;
+      public static final InvertedValue driveInverted = InvertedValue.Clockwise_Positive;
+      public static final InvertedValue turnInverted = InvertedValue.Clockwise_Positive;
 
-      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(353.232421875);
+      public static final Rotation2d EncoderOffset = Rotation2d.fromDegrees(78.92578125);
       public static final SensorDirectionValue EncoderReversed = SensorDirectionValue.CounterClockwise_Positive;
 
-      public static final SwerveModuleConstants BLConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
+      public static final SwerveModuleConstants BRConstants = new SwerveModuleConstants(driveMotorID, turnMotorID, CANCoderID, driveInverted, turnInverted, EncoderOffset, EncoderReversed);
   }
 
   public static class LEDConstants {

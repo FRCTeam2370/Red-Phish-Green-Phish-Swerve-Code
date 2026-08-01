@@ -83,14 +83,14 @@ public class SwerveModule {
 
         driveMotor.setPosition(0);
         driveMotor.setNeutralMode(NeutralModeValue.Brake);
-        turnMotor.setNeutralMode(NeutralModeValue.Brake);// You can set this value to Coast in order to make setting offsets easier
+        turnMotor.setNeutralMode(NeutralModeValue.Coast);// You can set this value to Coast in order to make setting offsets easier
 
         resetToAbsolute();
     }
 
     public void configEncoder() {
         encoderConfig.MagnetSensor.AbsoluteSensorDiscontinuityPoint = 1;
-        encoderConfig.MagnetSensor.MagnetOffset = 0;
+        encoderConfig.MagnetSensor.MagnetOffset = 0; //moduleConstants.CANCoderOffset.getRotations();
         encoderConfig.MagnetSensor.SensorDirection = moduleConstants.EncoderReversed;
 
         turnEncoder.getConfigurator().apply(encoderConfig);

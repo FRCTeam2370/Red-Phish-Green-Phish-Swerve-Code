@@ -32,8 +32,8 @@ public class RobotContainer {
    * It is important to do this even if VS Code yells at you saying that it isn't used.
    * Each of the subsystems might have stuff running in their periodic() methods and if we don't instantiate the subsystems here then they won't run.
   */
-  private final SwerveSubsystem mSwerve = new SwerveSubsystem();
   private final FieldInfo mFieldInfo = new FieldInfo();
+  private final SwerveSubsystem mSwerve = new SwerveSubsystem();
   private final Vision mVision = new Vision();
 
   //Then we have our autoChooser that gets sent to the dashboard in order to choose an auto at the start of the match
